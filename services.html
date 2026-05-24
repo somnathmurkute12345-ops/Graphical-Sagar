@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Capabilities | Unified Execution Pipeline</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    
+    <style>
+        .gradient-text-amber {
+            background: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .gradient-text-cosmic {
+            background: linear-gradient(135deg, #ec4899 0%, #8b5cf6 50%, #3b82f6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .gradient-bg-dark {
+            background: radial-gradient(circle at 20% 20%, #17171c 0%, #09090b 100%);
+        }
+        .navbar-glow {
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.4), inset 0 1px 1px rgba(255, 255, 255, 0.05);
+        }
+        .card-glow-amber:hover {
+            box-shadow: 0 20px 40px -15px rgba(245, 158, 11, 0.12);
+            border-color: rgba(245, 158, 11, 0.3);
+        }
+        .card-glow-rose:hover {
+            box-shadow: 0 20px 40px -15px rgba(225, 29, 72, 0.12);
+            border-color: rgba(225, 29, 72, 0.3);
+        }
+        .card-glow-violet:hover {
+            box-shadow: 0 20px 40px -15px rgba(139, 92, 246, 0.12);
+            border-color: rgba(139, 92, 246, 0.3);
+        }
+        .gallery-item {
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .gallery-item.hidden-item {
+            display: none;
+            opacity: 0;
+            transform: scale(0.92) translateY(10px);
+        }
+    </style>
+
+</head>
+<body class="bg-zinc-950 text-zinc-100 font-sans selection:bg-amber-400 selection:text-zinc-950 antialiased">
+
+    <!-- Top Accent Bar -->
+    <div class="h-1.5 bg-gradient-to-r from-amber-500 via-orange-600 to-rose-600"></div>
+
+    <!-- Navigation Header -->
+    <header class="sticky top-0 z-50 bg-zinc-950/80 backdrop-blur-md border-b border-zinc-900 navbar-glow">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <a href="index.html" class="flex items-center gap-2 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-amber-500 to-orange-600 flex items-center justify-center font-black text-zinc-950 shadow-lg shadow-amber-500/20 group-hover:scale-105 transition-transform duration-300">
+                        VS
+                    </div>
+                    <span class="text-xl font-black tracking-wider uppercase text-zinc-100 group-hover:text-amber-400 transition-colors duration-300">Visual<span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 to-orange-500">Studio</span></span>
+                </a>
+            </div>
+            
+            <nav class="hidden md:block">
+                <ul class="flex items-center gap-8 text-sm uppercase tracking-widest font-medium">
+                    <li><a href="index.html" class="text-zinc-300 hover:text-amber-400 transition-colors duration-300">Home</a></li><li><a href="portfolio.html" class="text-zinc-300 hover:text-amber-400 transition-colors duration-300">Portfolio</a></li><li><a href="services.html" class="text-amber-400 font-semibold border-b-2 border-amber-400 pb-1">Services</a></li><li><a href="about.html" class="text-zinc-300 hover:text-amber-400 transition-colors duration-300">About & Pricing</a></li><li><a href="contact.html" class="text-zinc-300 hover:text-amber-400 transition-colors duration-300">Contact</a></li>
+                </ul>
+            </nav>
+            
+            <div class="hidden md:block">
+                <a href="contact.html" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 font-bold text-zinc-950 text-xs uppercase tracking-wider hover:shadow-lg hover:shadow-orange-500/20 transform hover:-translate-y-0.5 transition-all duration-300">
+                    Hire Me Now
+                </a>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-btn" class="md:hidden text-zinc-400 hover:text-amber-400 focus:outline-none">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+            </button>
+        </div>
+        
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden md:hidden bg-zinc-950 border-b border-zinc-900 px-4 pt-2 pb-6 space-y-3">
+            <a href="index.html" class="block px-3 py-2 rounded-lg text-base font-medium text-zinc-300 hover:bg-zinc-900 hover:text-amber-400">Home</a>
+            <a href="portfolio.html" class="block px-3 py-2 rounded-lg text-base font-medium text-zinc-300 hover:bg-zinc-900 hover:text-amber-400">Portfolio</a>
+            <a href="services.html" class="block px-3 py-2 rounded-lg text-base font-medium text-zinc-300 hover:bg-zinc-900 hover:text-amber-400">Services</a>
+            <a href="about.html" class="block px-3 py-2 rounded-lg text-base font-medium text-zinc-300 hover:bg-zinc-900 hover:text-amber-400">About & Pricing</a>
+            <a href="contact.html" class="block px-3 py-2 rounded-lg text-base font-medium text-zinc-300 hover:bg-zinc-900 hover:text-amber-400">Contact</a>
+            <a href="contact.html" class="block text-center px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 font-bold text-zinc-950 text-sm uppercase">Hire Me</a>
+        </div>
+    </header>
+
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-12 text-center">
+        <span class="text-xs font-bold uppercase tracking-widest text-transparent bg-clip-text bg-gradient-to-r from-amber-400 to-rose-500">Full Execution Payload</span>
+        <h1 class="text-4xl sm:text-6xl font-black uppercase tracking-tight mt-2">CAPABILITIES GRID</h1>
+        <p class="text-zinc-400 max-w-2xl mx-auto text-base font-light mt-4">
+            If it involves digital assets, vector grids, timeline sequence cutting, or direct application engineering, I execute it natively. Zero outsourcing. One production loop.
+        </p>
+    </section>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-32 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        
+        <div class="bg-zinc-900/50 border border-zinc-800 rounded-2xl p-8 card-glow-amber transition-all duration-300 flex flex-col justify-between">
+            <div class="space-y-4">
+                <div class="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-400 font-bold font-mono">01</div>
+                <h3 class="text-2xl font-black uppercase tracking-tight text-zinc-100">Poster Forge & Extreme Layouts</h3>
+                <p class="text-zinc-400 text-sm font-light leading-relaxed">
+                    High-stakes sports matchday art, clean corporate business flyers, commercial logistics promotions, and cultural community celebratory maps. Built with surgical typeface selection, custom backdrops, and specific alignment configurations.
+                </p>
+                <ul class="text-xs font-mono text-zinc-500 space-y-1.5 pt-4 border-t border-zinc-800/60">
+                    <li><span class="text-amber-400">✔</span> Sports Matchday Assets (RCB/GT Concept Level)</li>
+                    <li><span class="text-amber-400">✔</span> High-Energy Digital Video Thumbnails</li>
+                    <li><span class="text-amber-400">✔</span> Regional Indian Typography Integration</li>
+                </ul>
+            </div>
+            <div class="pt-8"><a href="portfolio.html?filter=posters" class="text-xs uppercase tracking-widest font-bold text-amber-400 hover:underline">Inspect Poster Assets &rarr;</a></div>
+        </div>
+
+        <div class="bg-zinc-900/50 border border-zinc-800 rounded-2xl p-8 card-glow-rose transition-all duration-300 flex flex-col justify-between">
+            <div class="space-y-4">
+                <div class="w-12 h-12 rounded-xl bg-rose-500/10 border border-rose-500/20 flex items-center justify-center text-rose-400 font-bold font-mono">02</div>
+                <h3 class="text-2xl font-black uppercase tracking-tight text-zinc-100">Video Cut Lab & Audio Grading</h3>
+                <p class="text-zinc-400 text-sm font-light leading-relaxed">
+                    Extreme frame tracking, rhythmic pacing, audio cross-fading, color mapping, and multicam sequences. Perfect for adrenaline-fueled trekking videos, commercial promotional clips, or high-velocity sports digital shorts.
+                </p>
+                <ul class="text-xs font-mono text-zinc-500 space-y-1.5 pt-4 border-t border-zinc-800/60">
+                    <li><span class="text-rose-400">✔</span> Precise Waveform Track Cutting</li>
+                    <li><span class="text-rose-400">✔</span> Cinematic Travel Grade LUTS</li>
+                    <li><span class="text-rose-400">✔</span> Sub-title Overlay Vector Track Injection</li>
+                </ul>
+            </div>
+            <div class="pt-8"><a href="portfolio.html?filter=video" class="text-xs uppercase tracking-widest font-bold text-rose-400 hover:underline">Inspect Cut Lab &rarr;</a></div>
+        </div>
+
+        <div class="bg-zinc-900/50 border border-zinc-800 rounded-2xl p-8 card-glow-violet transition-all duration-300 flex flex-col justify-between">
+            <div class="space-y-4">
+                <div class="w-12 h-12 rounded-xl bg-violet-500/10 border border-violet-500/20 flex items-center justify-center text-violet-400 font-bold font-mono">03</div>
+                <h3 class="text-2xl font-black uppercase tracking-tight text-zinc-100">Vector Core Branding & Stationery</h3>
+                <p class="text-zinc-400 text-sm font-light leading-relaxed">
+                    Surgical Illustrator grid layouts for corporate identities, high-bleed visiting cards, localized fleet posters, and operational charts. Scalable vectors built to bleed boundaries for pure offset print production safety.
+                </p>
+                <ul class="text-xs font-mono text-zinc-500 space-y-1.5 pt-4 border-t border-zinc-800/60">
+                    <li><span class="text-violet-400">✔</span> High-Bleed Business/Visiting Cards</li>
+                    <li><span class="text-violet-400">✔</span> Corporate Asset Stationery Kits</li>
+                    <li><span class="text-violet-400">✔</span> Route Configuration Logistics Displays</li>
+                </ul>
+            </div>
+            <div class="pt-8"><a href="portfolio.html?filter=branding" class="text-xs uppercase tracking-widest font-bold text-violet-400 hover:underline">Inspect Corporate Assets &rarr;</a></div>
+        </div>
+
+        <div class="bg-zinc-900/50 border border-zinc-800 rounded-2xl p-8 card-glow-amber transition-all duration-300 flex flex-col justify-between">
+            <div class="space-y-4">
+                <div class="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-400 font-bold font-mono">04</div>
+                <h3 class="text-2xl font-black uppercase tracking-tight text-zinc-100">Full Stack Web Platforms</h3>
+                <p class="text-zinc-400 text-sm font-light leading-relaxed">
+                    Hand-coded web applications featuring modular layout routing, dynamic CSS custom engines, and light backend integration layers. Zero reliance on high-overhead monolithic page builders. Complete responsive execution.
+                </p>
+                <ul class="text-xs font-mono text-zinc-500 space-y-1.5 pt-4 border-t border-zinc-800/60">
+                    <li><span class="text-amber-400">✔</span> Single-Page Application Layout Grids</li>
+                    <li><span class="text-amber-400">✔</span> High-Performance Media Portfolios</li>
+                    <li><span class="text-amber-400">✔</span> Vanilla JS Data Manipulation Sheets</li>
+                </ul>
+            </div>
+            <div class="pt-8"><a href="portfolio.html?filter=development" class="text-xs uppercase tracking-widest font-bold text-amber-400 hover:underline">Inspect Web Systems &rarr;</a></div>
+        </div>
+
+        <div class="bg-zinc-900/50 border border-zinc-800 rounded-2xl p-8 card-glow-rose transition-all duration-300 flex flex-col justify-between">
+            <div class="space-y-4">
+                <div class="w-12 h-12 rounded-xl bg-rose-500/10 border border-rose-500/20 flex items-center justify-center text-rose-400 font-bold font-mono">05</div>
+                <h3 class="text-2xl font-black uppercase tracking-tight text-zinc-100">Mobile Software Blueprints</h3>
+                <p class="text-zinc-400 text-sm font-light leading-relaxed">
+                    Multi-page mobile architecture configuration. Experience constructing comprehensive, data-responsive dashboard platforms for real-time tracking, test simulator flows, and digital scores.
+                </p>
+                <ul class="text-xs font-mono text-zinc-500 space-y-1.5 pt-4 border-t border-zinc-800/60">
+                    <li><span class="text-rose-400">✔</span> Multi-Page View State Layout Management</li>
+                    <li><span class="text-rose-400">✔</span> Real-Time Score Engine Matrices</li>
+                    <li><span class="text-rose-400">✔</span> 150-Question State Attempt Simulators</li>
+                </ul>
+            </div>
+            <div class="pt-8"><a href="portfolio.html?filter=development" class="text-xs uppercase tracking-widest font-bold text-rose-400 hover:underline">Inspect Mobile Frameworks &rarr;</a></div>
+        </div>
+
+        <div class="bg-zinc-900/50 border border-zinc-800 rounded-2xl p-8 card-glow-violet transition-all duration-300 flex flex-col justify-between">
+            <div class="space-y-4">
+                <div class="w-12 h-12 rounded-xl bg-violet-500/10 border border-violet-500/20 flex items-center justify-center text-violet-400 font-bold font-mono">06</div>
+                <h3 class="text-2xl font-black uppercase tracking-tight text-zinc-100">Interactive Canvas Game Loops</h3>
+                <p class="text-zinc-400 text-sm font-light leading-relaxed">
+                    2D tactical software engineering natively tracking collision algorithms, game states, rendering maps, and math coordinate trajectories via clean JavaScript canvas components.
+                </p>
+                <ul class="text-xs font-mono text-zinc-500 space-y-1.5 pt-4 border-t border-zinc-800/60">
+                    <li><span class="text-violet-400">✔</span> Canvas Object Physics Tracking</li>
+                    <li><span class="text-violet-400">✔</span> Real-time User Interface Bounds Clipping</li>
+                    <li><span class="text-violet-400">✔</span> Vector Velocity Hit-Calculations</li>
+                </ul>
+            </div>
+            <div class="pt-8"><a href="portfolio.html?filter=development" class="text-xs uppercase tracking-widest font-bold text-violet-400 hover:underline">Inspect Game Logic &rarr;</a></div>
+        </div>
+
+    </main>
+
+    <!-- Footer Section -->
+    <footer class="bg-zinc-950 border-t border-zinc-900 pt-16 pb-8 text-zinc-400 relative overflow-hidden">
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_bottom,rgba(245,158,11,0.03),transparent_45%)] pointer-events-none"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-4 gap-12 mb-12 relative z-10">
+            <div class="md:col-span-2">
+                <div class="flex items-center gap-2 mb-4">
+                    <div class="w-8 h-8 rounded-lg bg-gradient-to-tr from-amber-500 to-orange-600 flex items-center justify-center font-black text-zinc-950 text-sm">VS</div>
+                    <span class="text-lg font-black tracking-wider uppercase text-zinc-100">Visual<span class="text-amber-400">Studio</span></span>
+                </div>
+                <p class="max-w-sm text-zinc-400 text-sm leading-relaxed mb-6">
+                    A fully loaded digital weapon transforming wild concepts into raw production-ready assets. From brand identity grids to absolute software architectures, we code, design, build, and deploy.
+                </p>
+            </div>
+            <div>
+                <h4 class="text-zinc-100 font-bold uppercase tracking-wider text-xs mb-4">Core Vault</h4>
+                <ul class="space-y-2 text-sm">
+                    <li><a href="portfolio.html?filter=posters" class="hover:text-amber-400 transition-colors">Poster Arsenal</a></li>
+                    <li><a href="portfolio.html?filter=video" class="hover:text-amber-400 transition-colors">Video Cut Lab</a></li>
+                    <li><a href="portfolio.html?filter=development" class="hover:text-amber-400 transition-colors">App & Game Dev</a></li>
+                    <li><a href="portfolio.html?filter=branding" class="hover:text-amber-400 transition-colors">Corporate Identity</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-zinc-100 font-bold uppercase tracking-wider text-xs mb-4">Navigation</h4>
+                <ul class="space-y-2 text-sm">
+                    <li><a href="index.html" class="hover:text-amber-400 transition-colors">Home Base</a></li>
+                    <li><a href="services.html" class="hover:text-amber-400 transition-colors">Capabilities</a></li>
+                    <li><a href="about.html" class="hover:text-amber-400 transition-colors">Rate Card & Bio</a></li>
+                    <li><a href="contact.html" class="hover:text-amber-400 transition-colors">Initiate Protocol</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-t border-zinc-900 pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs tracking-widest uppercase text-zinc-600 relative z-10">
+            <div>&copy; 2026 Visual Studio. Engineered from scratch. No Templates. No AI patterns.</div>
+            <div>Crafted for absolute dominance.</div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
